@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine 💘</title>
+
+<style>
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ffe6eb, #ffd6e0);
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+.box {
+    text-align: center;
+    position: relative;
+}
+
+h1 {
+    color: #e6005c;
+}
+
+button {
+    padding: 12px 24px;
+    font-size: 18px;
+    margin: 15px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+#yes {
+    background-color: #ff4d79;
+    color: white;
+}
+
+#no {
+    background-color: #cccccc;
+    position: absolute;
+}
+
+#gif {
+    display: none;
+    margin-top: 20px;
+}
+
+img {
+    width: 260px;
+    border-radius: 14px;
+}
+
+.heart {
+    position: fixed;
+    font-size: 20px;
+    animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <h1>Bunny (Deep) asking you 💌<br>Will you be my Valentine? ❤️</h1>
+
+    <button id="yes">Yes</button>
+    <button id="no">No</button>
+
+    <div id="gif">
+        <h2>You had no choice 😌💖</h2>
+        <img src="https://media.giphy.com/media/QvBoMEcQ7DQXK/giphy.gif" alt="Love Gif">
+    </div>
+</div>
+
+<audio id="sound" src="https://www.soundjay.com/human/kiss-1.mp3"></audio>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const gif = document.getElementById("gif");
+const sound = document.getElementById("sound");
+
+let yesSize = 1;
+
+noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * (window.innerWidth - 120);
+    const y = Math.random() * (window.innerHeight - 80);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+
+    yesSize += 0.15;
+    yesBtn.style.transform = `scale(${yesSize})`;
+});
+
+yesBtn.addEventListener("click", () => {
+    gif.style.display = "block";
+    sound.play();
+    startConfetti();
+});
+
+function startConfetti() {
+    for (let i = 0; i < 40; i++) {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerText = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 2 + 2) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 3000);
+    }
+}
+</script>
+
+</body>
+</html>
